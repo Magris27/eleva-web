@@ -255,7 +255,7 @@
       datos ? `\n${EN ? 'Origin, destination and dates' : 'Origen, destino y fechas'}: ${datos}` : '',
       '', EN ? 'My contact details:' : 'Mis datos de contacto:', '',
     ].join('\n');
-    correo.href = `mailto:info@elevaglobalservices.com?subject=${encodeURIComponent(asunto)}&body=${encodeURIComponent(cuerpo)}`;
+    correo.href = `mailto:info@elevaglobal.es?subject=${encodeURIComponent(asunto)}&body=${encodeURIComponent(cuerpo)}`;
   }
   [mercancia, detalle, ...casillas].forEach(campo => campo.addEventListener('input', redactar));
 
