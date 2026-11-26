@@ -22,13 +22,14 @@
 
   /* Montaje de la portada: una línea por vídeo, en el orden en que se ven.
      archivo: nombre en assets (sin .mp4) · inicio/fin: segundos que se usan
-     movil: qué parte del plano se conserva al recortar en vertical. */
+     movil: qué parte del plano se conserva al recortar en vertical.
+     zoom: amplía el plano desde el borde izquierdo para dejar fuera el derecho (solo en horizontal). */
   const MONTAJE = [
-    { archivo: 'portada-1-perfiles', inicio: 0.3, fin: 6.8, movil: '62% 50%' }, // Artgrid 6073148
+    { archivo: 'portada-1-perfiles', inicio: 0.3, fin: 6.8, movil: '62% 50%', zoom: 1.14 }, // Artgrid 6073148 · el zoom deja fuera al operario de la derecha
     { archivo: 'portada-2-gancho',   inicio: 0.3, fin: 6.3, movil: '50% 50%' }, // Artgrid 6396852
-    { archivo: 'portada-3-camion',   inicio: 0.3, fin: 6.8, movil: '55% 50%' }, // Artgrid 6346317
-    { archivo: 'portada-4-nave',     inicio: 0.3, fin: 6.8, movil: '50% 50%' }, // Artgrid 6222655
     { archivo: 'portada-5-convoy',   inicio: 0.3, fin: 6.6, movil: '46% 50%' }, // Artgrid 6348666
+    { archivo: 'portada-4-nave',     inicio: 0.3, fin: 6.8, movil: '50% 50%' }, // Artgrid 6222655
+    { archivo: 'portada-3-camion',   inicio: 0.3, fin: 6.8, movil: '55% 50%' }, // Artgrid 6346317
   ];
   const cine = $('.portada__film'), barras = $('.planos'), antes = $('.film-pausa');
   MONTAJE.forEach((plano, i) => {
@@ -37,6 +38,7 @@
     video.setAttribute('muted', ''); video.setAttribute('playsinline', ''); video.setAttribute('aria-hidden', 'true');
     video.preload = i === 0 ? 'auto' : 'metadata';
     if (movil.matches && plano.movil) video.style.objectPosition = plano.movil;
+    else if (plano.zoom) { video.style.objectPosition = '0% 50%'; video.style.transformOrigin = '0% 50%'; video.style.transform = `scale(${plano.zoom})`; }
     video.src = `assets/${plano.archivo}.mp4`;
     cine.append(video);
     const barra = document.createElement('button');

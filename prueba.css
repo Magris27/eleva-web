@@ -6,3 +6,5 @@
 @media(prefers-reduced-motion:reduce){.portada__film .montaje-film{transition:none}}
 
 .manifiesto__opciones{max-width:58ch;margin-top:clamp(32px,5vw,64px);font-size:clamp(18px,1.7vw,24px);line-height:1.5;text-wrap:pretty}
+
+.portada__film{overflow:hidden}
