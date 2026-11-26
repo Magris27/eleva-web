@@ -1,0 +1,229 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#a89a98">
+<title>ELEVA · Movemos tu carga</title>
+<meta name="description" content="Gestión integral de proyectos logísticos. Carga, transporte, descarga, almacenamiento y gestión documental con un único interlocutor.">
+<link rel="icon" href="assets/simbolo.svg">
+<link rel="alternate" hreflang="es" href="index.html">
+<link rel="alternate" hreflang="en" href="en.html">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&display=swap">
+<link rel="stylesheet" href="estilos.css"><link rel="stylesheet" href="prueba.css">
+
+
+<script>
+/* Decide antes de pintar si se muestra la entrada: una vez por sesión, o siempre con ?entrada=ver. */
+(function () {
+  var root = document.documentElement, show = true;
+  root.classList.add('js');
+  try {
+    if (matchMedia('(prefers-reduced-motion: reduce)').matches || location.hash) show = false;
+    else if (sessionStorage.getItem('eleva-entrada') && new URLSearchParams(location.search).get('entrada') !== 'ver') show = false;
+  } catch (e) {}
+  root.classList.add(show ? 'con-entrada' : 'abierta');
+})();
+</script>
+</head>
+<body>
+
+<a class="salto" href="#contenido">Saltar al contenido</a>
+
+<!-- Entrada: la placa del símbolo. El metraje se ve por su canal y la cámara lo atraviesa. -->
+<svg class="entrada" aria-hidden="true" focusable="false">
+  <g class="entrada__placa">
+    <path fill="#a89a98" fill-rule="evenodd" d="M-200000 -200000H200000V200000H-200000Z M1 1H418V175H1Z"/>
+    <path fill="#83231e" fill-rule="evenodd" d="M0 0H419V176H0Z M36 36V73H271V103H36V140H383V103H306V73H383V36Z"/>
+  </g>
+</svg>
+
+<header class="cabecera">
+  <a class="cabecera__marca" href="#contenido" aria-label="ELEVA Global Services, inicio"><img src="assets/eleva.svg" width="666" height="102" alt="ELEVA Global Services"></a>
+  <nav class="cabecera__nav" aria-label="Principal">
+    <a href="#recorrido">Servicios</a>
+    <a href="#documentacion">Documentación</a>
+    <a href="#almacen">Almacén</a>
+    <a class="idioma" href="en.html" lang="en" hreflang="en" aria-label="English version">EN</a>
+    <a class="boton boton--negro" href="#consulta">Preparar consulta</a>
+  </nav>
+</header>
+
+<main id="contenido" tabindex="-1">
+
+  <section class="portada" aria-labelledby="titulo">
+    <div class="portada__film">
+    </div>
+    <div class="portada__texto">
+      <h1 id="titulo"><span class="linea"><span>Movemos</span></span><span class="linea"><span>tu carga.</span></span></h1>
+      <div class="portada__pie">
+        <p>Gestión integral de proyectos logísticos. Planificamos, coordinamos y ejecutamos cada fase, del origen al destino.</p>
+        <div class="portada__acciones">
+          <a class="llamada" href="#consulta"><span>Preparar consulta</span><i aria-hidden="true"></i></a>
+        </div>
+      </div>
+      <div class="planos" role="group" aria-label="Vídeos del proceso">
+        <button class="film-pausa" type="button" aria-pressed="false" aria-label="Pausar vídeo" hidden></button>
+        <output id="montaje-estado" class="solo-lector" aria-live="polite"></output>
+      </div>
+    </div>
+  </section>
+
+  <section class="manifiesto" aria-label="Qué hacemos">
+    <p class="manifiesto__frase" data-palabras>Un proyecto logístico tiene muchas piezas y pasa por muchas manos. En ELEVA lo organizamos entero: lo planificamos, lo coordinamos y respondemos de principio a fin.</p>
+    <p class="manifiesto__opciones">Carga, transporte, descarga y almacenamiento son las partes de ese proyecto, con sus permisos y su documentación. Las gestionamos todas con un único interlocutor, o solo la que necesites.</p>
+  </section>
+
+  <section class="recorrido" id="recorrido" aria-labelledby="recorrido-titulo">
+    <div class="recorrido__fijo">
+      <div class="recorrido__cabeza">
+        <h2 id="recorrido-titulo">El recorrido</h2>
+        <p>Las cuatro fases operativas de un proyecto logístico. Asumimos una, varias o el proyecto completo.</p>
+      </div>
+      <div class="ruta" aria-hidden="true">
+        <span class="ruta__extremo">Origen</span>
+        <div class="ruta__via"><img class="ruta__carga" src="assets/simbolo.svg" width="419" height="176" alt=""></div>
+        <span class="ruta__extremo">Destino</span>
+      </div>
+      <ol class="etapas">
+        <li class="etapa">
+          <figure>
+            <img src="assets/artgrid-6219146.jpg" width="800" height="450" decoding="async" alt="Nave de acero con un puente grúa sobre planchas listas para cargar.">
+            <video muted loop playsinline preload="none" aria-hidden="true" data-film="recorrido-carga" data-al-ver></video>
+          </figure>
+          <div class="etapa__texto">
+            <span class="etapa__numero" aria-hidden="true">1</span>
+            <h3>Carga</h3>
+            <p>Definimos los medios de elevación y manipulación adecuados a la mercancía, a los accesos y a las condiciones de la maniobra.</p>
+            <a href="#consulta" data-etapas="carga">Consultar solo la carga</a>
+          </div>
+        </li>
+        <li class="etapa">
+          <figure>
+            <img src="assets/artgrid-6348669.jpg" width="800" height="450" decoding="async" alt="Un transporte especial lleva una pala de aerogenerador por una carretera rural.">
+            <video muted loop playsinline preload="none" aria-hidden="true" data-film="recorrido-transporte" data-al-ver></video>
+          </figure>
+          <div class="etapa__texto">
+            <span class="etapa__numero" aria-hidden="true">2</span>
+            <h3>Transporte</h3>
+            <p>Planificamos el transporte según las dimensiones y el peso de la carga, la ruta y los plazos de entrega.</p>
+            <a href="#consulta" data-etapas="transporte">Consultar solo el transporte</a>
+          </div>
+        </li>
+        <li class="etapa">
+          <figure><img src="assets/descarga-plumas.webp" width="1800" height="1200" decoding="async" alt="Dos camiones pluma descargan tubería mientras un operario guía la maniobra."></figure>
+          <div class="etapa__texto">
+            <span class="etapa__numero" aria-hidden="true">3</span>
+            <h3>Descarga</h3>
+            <p>Coordinamos la recepción en destino: medios de descarga, personal y espacio preparados antes de la llegada.</p>
+            <a href="#consulta" data-etapas="descarga">Consultar solo la descarga</a>
+          </div>
+        </li>
+        <li class="etapa">
+          <figure>
+            <img src="assets/almacen-dron.jpg" width="387" height="218" decoding="async" alt="Interior de una nave con bobinas de cable y mercancía industrial almacenada.">
+            <video muted loop playsinline preload="none" aria-hidden="true" data-film="almacen-dron" data-al-ver></video>
+          </figure>
+          <div class="etapa__texto">
+            <span class="etapa__numero" aria-hidden="true">4</span>
+            <h3>Almacenamiento</h3>
+            <p>Almacenamos y custodiamos tu mercancía, por superficie o por volumen, con entradas y salidas programadas.</p>
+            <a href="#consulta" data-etapas="almacenamiento">Consultar solo el almacenamiento</a>
+          </div>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="papeles" id="documentacion" aria-labelledby="papeles-titulo">
+    <div class="papeles__cabeza">
+      <p class="papeles__entrada">Lo que no se ve en la carretera</p>
+      <h2 id="papeles-titulo">Y el <span class="pegado"><mark>papeleo</mark>,</span> también.</h2>
+      <p class="papeles__texto">Un proyecto puede detenerse por un solo documento. Tramitamos permisos y autorizaciones con antelación para que la operación cumpla sus plazos.</p>
+      <a class="llamada llamada--negra" href="#consulta" data-etapas="documentacion"><span>Consultar documentación</span><i aria-hidden="true"></i></a>
+    </div>
+    <ol class="papeles__lista">
+      <li><h3>Autorizaciones de transporte especial</h3><p>Tramitamos las autorizaciones de circulación para cargas que superan las dimensiones o masas máximas.</p></li>
+      <li><h3>Gestión aduanera</h3><p>Coordinamos el despacho de importación y exportación de la mercancía.</p></li>
+      <li><h3>Documentación de transporte</h3><p>Preparamos y verificamos la documentación de cada fase antes de que la mercancía se mueva.</p></li>
+    </ol>
+  </section>
+
+  <section class="verbos" id="almacen" aria-labelledby="verbos-titulo">
+    <p class="verbos__entrada">El trabajo en tres verbos</p>
+    <div class="verbos__ventana">
+      <img src="assets/real-tuberia.webp" width="1920" height="1080" loading="lazy" decoding="async" alt="">
+      <video muted loop playsinline preload="none" aria-hidden="true" data-film="real-tuberia" data-movil="real-tuberia-movil" data-al-ver></video>
+      <h2 id="verbos-titulo">Recibir.<br>Almacenar.<br>Expedir.</h2>
+    </div>
+    <div class="verbos__pie">
+      <p>Cuando la mercancía llega antes de lo previsto, la recibimos, la almacenamos y preparamos cada expedición según tu calendario.</p>
+      <a class="llamada" href="#consulta" data-etapas="almacenamiento"><span>Consultar almacenamiento</span><i aria-hidden="true"></i></a>
+    </div>
+  </section>
+
+  <section class="consulta" id="consulta" aria-labelledby="consulta-titulo">
+    <h2 id="consulta-titulo" class="consulta__titulo">Cuéntanos tu proyecto</h2>
+    <form class="frase" id="frase" novalidate>
+      <p class="frase__linea">
+        <label for="mercancia" id="mercancia-etiqueta">Tengo</label>
+        <span class="frase__hueco"><select id="mercancia" name="mercancia">
+          <option value="mercancía general">mercancía general</option>
+          <option value="maquinaria">maquinaria</option>
+          <option value="tubería y perfiles">tubería y perfiles</option>
+          <option value="otra mercancía">otra mercancía</option>
+        </select></span>
+      </p>
+      <fieldset class="frase__linea">
+        <legend>y necesito</legend>
+        <label class="ficha"><input type="checkbox" name="etapa" value="carga" checked><span>carga</span></label>
+        <label class="ficha"><input type="checkbox" name="etapa" value="transporte" checked><span>transporte</span></label>
+        <label class="ficha"><input type="checkbox" name="etapa" value="descarga" checked><span>descarga</span></label>
+        <label class="ficha"><input type="checkbox" name="etapa" value="almacenamiento" checked><span>almacenamiento</span></label>
+        <label class="ficha"><input type="checkbox" name="etapa" value="documentacion" checked><span>documentación</span></label>
+      </fieldset>
+      <div class="frase__detalle">
+        <label for="detalle">Origen, destino y fechas, si ya los sabes</label>
+        <textarea id="detalle" name="detalle" rows="2" placeholder="Por ejemplo: de Bilbao a Lyon, segunda quincena de enero"></textarea>
+      </div>
+      <div class="frase__envio">
+        <p class="frase__resumen" id="resumen" role="status"></p>
+        <div class="frase__acciones">
+          <a class="llamada llamada--negra llamada--sigue" id="abrir-correo" href="mailto:info@elevaglobalservices.com"><span>Abrir el correo con la consulta</span><i aria-hidden="true"></i></a>
+          <a class="llamada llamada--linea" href="tel:+34699260730"><span>Llamar al 699 260 730</span></a>
+        </div>
+        <p class="frase__nota">Se abre tu programa de correo con la consulta ya escrita. No se envía nada hasta que tú lo decidas.</p>
+      </div>
+    </form>
+  </section>
+
+</main>
+
+<footer class="pie">
+  <div class="pie__firma">
+    <span class="pie__tiras" aria-hidden="true"></span>
+    <img class="pie__marca" src="assets/eleva-claro.svg" width="666" height="102" alt="ELEVA Global Services">
+  </div>
+  <div class="pie__contacto">
+    <a class="pie__telefono" href="tel:+34699260730">699 260 730</a>
+    <a class="pie__correo" href="mailto:info@elevaglobalservices.com">info@elevaglobalservices.com</a>
+  </div>
+  <div class="pie__datos">
+    <address>Hermanos Torre Oruña, 31<br>39600 Camargo, Cantabria</address>
+    <nav aria-label="Secciones"><a href="#recorrido">Servicios</a><a href="#documentacion">Documentación</a><a href="#almacen">Almacén</a><a href="#consulta">Preparar consulta</a><a href="en.html" lang="en" hreflang="en">English</a></nav>
+    <nav aria-label="Información legal"><a href="https://elevaglobalservices.com/aviso-legal/">Aviso legal</a><a href="https://elevaglobalservices.com/politica-de-privacidad/">Privacidad</a><a href="https://elevaglobalservices.com/politica-de-cookies/">Cookies</a><a href="https://elevaglobalservices.com/declaracion-de-accesibilidad/">Accesibilidad</a><a href="creditos.html">Créditos de imagen</a></nav>
+  </div>
+  <div class="pie__cierre">
+    <p class="pie__legal">© 2026 ELEVA GLOBAL SERVICES, S.L.</p>
+    <div class="pie__kit">
+      <p>Programa Kit Digital cofinanciado por los fondos Next Generation (EU) del Mecanismo de Recuperación y Resiliencia.</p>
+      <img src="assets/kit-digital.jpeg" width="768" height="73" loading="lazy" decoding="async" alt="Financiado por la Unión Europea, NextGenerationEU. Gobierno de España. Plan de Recuperación, Transformación y Resiliencia.">
+    </div>
+  </div>
+</footer>
+
+<script src="web.js" defer></script>
+</body>
+</html>
