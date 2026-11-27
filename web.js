@@ -113,8 +113,9 @@
   $$('video[data-al-ver]').forEach(video => alVer.observe(video));
 
   /* ── Entrada ───────────────────────────────────────────────────────────
-     La placa del símbolo sobre el gris. Tras 0,82 s la cámara atraviesa su
-     canal hasta que el metraje ocupa la pantalla. Cualquier gesto la salta. */
+     La placa del símbolo sobre el gris, con el canal en blanco. Tras 0,82 s el
+     blanco se disuelve y la cámara atraviesa el canal hasta que el metraje
+     ocupa la pantalla. Cualquier gesto la salta. */
   function abrir() {
     abierta = true;
     root.classList.remove('con-entrada');
@@ -124,7 +125,7 @@
 
   const entrada = $('.entrada');
   if (root.classList.contains('con-entrada') && entrada) {
-    const placa = $('.entrada__placa');
+    const placa = $('.entrada__placa'), canal = $('.entrada__canal');
     const ancho = innerWidth, alto = innerHeight;
     entrada.setAttribute('viewBox', `0 0 ${ancho} ${alto}`);
     // Punto del canal por el que se entra: el tramo que une las dos barras.
@@ -139,6 +140,8 @@
       const k = t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
       const escala = e0 * Math.pow(e1 / e0, k);
       placa.setAttribute('transform', `translate(${x0 + (x1 - x0) * k} ${y}) scale(${escala}) translate(${-px} ${-py})`);
+      // El canal empieza en blanco, como en el logotipo, y se disuelve para dejar ver el metraje.
+      if (canal) canal.setAttribute('opacity', (1 - acotar(t / .32)).toFixed(3));
     };
     const terminar = () => { cancelAnimationFrame(cuadro); corte.abort(); abrir(); };
     const paso = ahora => {
